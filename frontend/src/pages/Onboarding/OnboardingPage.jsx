@@ -7,19 +7,33 @@ import carrot from '../../assets/carrot.svg';
 
 import StepNav from './StepNav';
 import ExpenseQuestion from './ExpenseQuestion';
-import CurrencyInput from '../../components/CurrencyInput';
-import SingleChoiceQuestion from './singleChoiceQuestion';
 import IncomeQusetion from './IncomeQuestion';
+import BudgetQuestion from './BudgetQuestion';
+import PageLoader from '../../components/PageLoader';
 
 function OnboardingPage(){
     const navigate = useNavigate();
     const [step, setStep] = useState(0);
 
+    // เก็บเปอร์เซ็นค่าใช้จ่าย เอามาใส่ใน Onboarding เพราะว่าไม่งั้นถ้าใส่ในหน้าย่อยของแต่ละคำถามพอเราเปลี่ยนหน้าก็จะทำให้ค่าหาย เพราะจะบันทึกทีหลัง
+    const [spendPct, setSpendPct] = useState(null);
+    const [savingAmount, setSavingAmount] = useState(null);
+
+    const [isChecking, setIsChecking] = useState(true);
+
     useEffect(() => {
         async function verifyStatus() {
-            const isCompleted = await checkHasOnboarded();
-            if (isCompleted) {
-                navigate('/dashboard', { replace: true});
+            // await new Promise((r) => setTimeout(r, 1500));
+            try {
+                const isCompleted = await checkHasOnboarded();
+                if (isCompleted) {
+                    navigate('/dashboard', { replace: true});
+                } else {
+                    setIsChecking(false);
+                }
+            } catch (err) {
+                console.error(err)
+                setIsChecking(false)
             }
         }
         verifyStatus();
@@ -27,18 +41,18 @@ function OnboardingPage(){
         // ถ้าค่าไม่เปลี่ยนแปลงก็เหมือน [] เปล่าๆก็คือรันแค่ตอนแรกที่เปิดหน้าเว็บขึ้นมารอบเดียว
     },  [navigate]);
 
-    // ดักจับตอนกด Next ในข้อสุดท้าย
+    // ดักจับตอนกด Next ในข้อสุดท้าย เพื่อส่งค่าต่อเมื่อกดในฟังก์ชันที่ 5
     const handelNext = async () => {
-        if (step >= 5) {
-            // บันทึกสถานะว่าทำเสร็จแล้ว
-            await completeOnboarding({ incomeItems, expenseItems });
+        if (step >= 3) {
+            // บันทึกสถานะว่าทำเสร็จแล้ว และส่งค่าออกไป
+            await completeOnboarding({ incomeItems, expenseItems, savingAmount, spendPct });
             navigate('/dashboard');
         } else {
             setStep(step + 1);
         }
     }
 
-    const totalQuestions = [1, 2, 3, 4, 5];
+    const totalQuestions = [1, 2, 3];
 
     // const [salary, setSalary] = useState('');
     const [incomeItems, setIncomeItems] = useState([
@@ -47,49 +61,10 @@ function OnboardingPage(){
     ])
 
     const [expenseItems, setExpenseItems] = useState([
-        {id: 1, name: 'ค่าโทรศัพท์', checked: false, amount: '' },
-        {id: 2, name: 'ค่าที่พัก', checked: false, amount: '' },
-        {id: 3, name: 'ค่าผ่อนรถ', checked: false, amount: '' },
+        {id: 1, name: 'ค่าโทรศัพท์', checked: false, amount: '', date: '' },
+        {id: 2, name: 'ค่าที่พัก', checked: false, amount: '', date: '' },
+        {id: 3, name: 'ค่าเน็ต', checked: false, amount: '', date: '' },
     ])
-
-    const [priorityChoice, setPriorityChoice] = useState(null);
-
-    const [creditChoice, setCreditChoice] = useState(null);
-
-    const [goalChoice, setGoalChoice] = useState(null);
-
-    const SINGLE_CHOICE_QUESTIONS = {
-        3: {
-            title: 'ถ้าตอนนี้เธอมีเงินอยู่ 20,000 บาท สิ่งที่อยากทำที่สุดตอนนี้คืออะไรเหรอ',
-            options: [
-                { id: 1, text: 'ถอยโทรศัพท์รุ่นใหม่ที่เล็งไว้นานแล้วทันที' },
-                { id: 2, text: 'ฝากเข้าบัญชีออมทรัพย์เก็บไว้ให้อุ่นใจ' },
-                { id: 3, text: 'แบ่งออมนิดหน่อย ที่เหลือเอาไว้สอยของที่เคยใส่ในตะกร้า' },
-                { id: 4, text: 'รีบเอาไปจ่ายโปะหนี้ที่ค้างไว้' },
-                { id: 5, text: 'นำไปซื้อกองทุนหรือหุ้น' },
-            ]
-        },
-        4: {
-            title: 'เวลาพูดถึงเรื่อง “บัตรเครดิต” หรือ “หนี้สิน” เธอรู้สึกอย่างไร',
-            options: [
-                { id: 1, text: 'รูดไปก่อนค่อยว่ากัน' },
-                { id: 2, text: 'เลี่ยงได้เลี่ยง! ไม่ชอบเป็นหนี้ใคร' },
-                { id: 3, text: 'รูดซื้อของเล็กๆน้อยๆ แต่ถ้าเริ่มเห็นยอด สูงจะเริ่มเครียดแล้วยังตัวเองไม่ให้รูดต่อ' },
-                { id: 4, text: 'หมุนเงินไม่ทัน มีหนี้หลายก้อนจนจำไม่ได้' },
-                { id: 5, text: 'มองเป็นเครื่องมือสะสมแต้มหรือสิทธิประโยชน์รูดเต็มจำนวนและจ่ายตรงเวลา' },
-            ]
-        },
-        5: {
-            title: 'เธอวางแผนการเงินของตัวเองในอีก 1-3 ปีข้างหน้าว่าอย่างไรบ้าง',
-            options: [
-                { id: 1, text: 'เน้นเก็บเงินสำรองฉุกเฉิน / สร้างความมั่นคงขั้นแรก' },
-                { id: 2, text: 'ตั้งใจปลดหนี้สินที่มีอยู่ให้หมดเรียบร้อย' },
-                { id: 3, text: 'วางแผนซื้อทรัพย์สินใหญ่ (เช่น บ้าน, รถ, แต่งงาน)' },
-                { id: 4, text: 'ลงทุนให้เงินทำงาน / สร้างพอร์ตให้เติบโต' },
-                { id: 5, text: 'ยังไม่ได้คิดแผนชัดเจน เน้นใช้ชีวิตไปทีละวันก่อน' },
-            ]
-        },
-    }
     
     const getBunnyPosition = () => {
         if (step === 0) return 'translate-y-[calc(100vh-90vw)]';
@@ -101,45 +76,10 @@ function OnboardingPage(){
         switch(step) {
             case 1:
                 return <IncomeQusetion items={incomeItems} setItems={setIncomeItems} />
-                // return (
-                //     <>
-                //         <p className='text-blackk mb-[1vh] leading-relaxed'>นี่ๆ ขอถามอะไรหน่อยสิ</p>
-                //         <h2 className='text-h4 font-medium text-blackk leading-relaxed'>เธอมีรายรับต่อเดือนเท่าไหร่หรอ</h2>
-                //         <CurrencyInput placeholder="กรอกเงินเดือน" value={salary} onChange={setSalary} className='w-3/4 text-center font-bold placeholder:font-normal placeholder:text-h3 text-h1 m-[2vh] pb-[1vh] border-b-2 border-gray-300 focus:outline-none focus:border-pinkk transition-colors mb-[4vh]' />
-                //     </>
-                // );
             case 2:
                 return <ExpenseQuestion items={expenseItems} setItems={setExpenseItems} />
             case 3:
-                // return <PriorityQuestion selectedID={priorityChoice} setSelectedID={setPriorityChoice} />
-                return (
-                    < SingleChoiceQuestion
-                        title={SINGLE_CHOICE_QUESTIONS[3].title}
-                        options={SINGLE_CHOICE_QUESTIONS[3].options}
-                        selectedID={priorityChoice}
-                        onSelectedID={setPriorityChoice}
-                    />
-                )
-            case 4:
-                // return <CreditAttitudeQuestion selectedID={creditChoice} setSelectedID={setCreditChoice}/>
-                return (
-                    < SingleChoiceQuestion
-                        title={SINGLE_CHOICE_QUESTIONS[4].title}
-                        options={SINGLE_CHOICE_QUESTIONS[4].options}
-                        selectedID={creditChoice}
-                        onSelectedID={setCreditChoice}
-                    />
-                )
-            case 5:
-                // return <FinancialGoalQuestion selectedID={goalChoice} setSelectedID={setGoalChoice} />
-                return (
-                    < SingleChoiceQuestion
-                        title={SINGLE_CHOICE_QUESTIONS[5].title}
-                        options={SINGLE_CHOICE_QUESTIONS[5].options}
-                        selectedID={goalChoice}
-                        onSelectedID={setGoalChoice}
-                    />
-                )
+                return <BudgetQuestion incomeItems={incomeItems} expenseItems={expenseItems} spendPct={spendPct} onSpendChange={setSpendPct} savingAmount={savingAmount} onSavingChange={setSavingAmount} />
             default:
                 return null;
         }
@@ -151,23 +91,21 @@ function OnboardingPage(){
         switch (step){
             case 1:
                 // return !salary || Number(salary) <= 0;
-                // return false;
                 const hasValidIncome = incomeItems.some(
                     (item) => item.checked && Number(item.amount) > 0
                 );
                 return !hasValidIncome;
+                // return false;
             case 2:
                 return false;
             case 3:
-                return priorityChoice === null;
-            case 4:
-                return creditChoice === null;
-            case 5:
-                return goalChoice === null;
+                return false;
             default:
                 return false;
         }
     }
+
+    if (isChecking) return <PageLoader />;
 
     return (
         // ใช้ min-h-[100dvh] เพราะว่ามันจะรวมในส่วนของแถบ URL มาด้วย ถ้าเป็น vh ธรรมดาจะไม่รวมจะทำให้ตอนแสดงมันจะโดนบังได้
@@ -181,7 +119,7 @@ function OnboardingPage(){
                         (
                             <img src={carrot} alt='carrot' className='w-[3vw]' key={num}/>
                         ) : (
-                            <img className='w-[2.5vw] h-[2.5vw] bg-[#d3d3d3] rounded-full' key={num}/>
+                            <div className='w-[2.5vw] h-[2.5vw] bg-[#d3d3d3] rounded-full' key={num}/>
                         )
                     ))}
                 </div>
