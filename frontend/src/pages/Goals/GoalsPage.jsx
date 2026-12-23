@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { resetOnboarding } from "../../services/userService";
-import Topbar from "../../components/Topbar";
 import MoodGoalsPopup from "../../components/MoodGoalsPopup";
 import GoalCard from "./GoalCard";
 
@@ -44,10 +43,9 @@ export default function GoalsPage() {
 
     return (
         <>
-            <Topbar title='เป้าหมาย' />
             <MoodGoalsPopup isOpen={isPopupOpen} onClose={handleClosePopup} />
             
-            <div className="flex flex-col gap-3 pt-3 p-4 pb-37">
+            <div className="flex flex-col gap-3 pt-3 p-4 pb-44">
                 {goals.map((item) => (
                     <GoalCard key={item.id} goal={item} />
                 ))}
@@ -55,7 +53,7 @@ export default function GoalsPage() {
 
             {/* ปุ่ม */}
             {/* กล่องคลุม */}
-            <div className="fixed bottom-0 left-0 right-0 z-40 pt-10 pb-22 px-4">
+            <div className="fixed bottom-0 left-0 right-0 z-40 pt-10 pb-[calc(90px+env(safe-area-inset-bottom))] px-4">
                 <div className="absolute inset-0 bg-gradient-to-t from-bgpage via-bgpage/80 to-transparent backdrop-blur-[2px] pointer-events-auto"
                     style={{WebkitMaskImage: 'linear-gradient(to top, black 55%, transparent 100%)',maskImage: 'linear-gradient(to top, black 55%, transparent 100%)'}} />
                 <div className="relative max-w-md mx-auto">

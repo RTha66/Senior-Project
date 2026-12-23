@@ -4,5 +4,6 @@ export const PATH = {
     TRANSACTIONS: '/transactions',
     GOALS: '/goals',
     CALCULATORS: '/calculators',
+    SETTING: '/setting',
     LOGIN: '/login',
 };

@@ -170,6 +170,61 @@ export default function BudgetQuestion({
     const bgTrack = createSmootRoundedSector(CX, CY, R_IN, R_OUT, -Math.PI /2, 1.5* Math.PI - 0.006, CORNER_R);
     
     return (
+        <div className="mx-auto h-full w-full max-w-md px-1 select-none">
+            {/* grid-rows-[auto_minmax(7rem,1fr)_auto] โดยจะแบ่ง grid แบ่งออกเป็น 3 ช่อง ช่องแรกให้มีความสูงตาจน.บรรทัก (auto) ช่องที่สอง minmax(rem,1fr) ยืดตามพนท.ที่เหลือและมีพื้นที่ขั้นต่ำ 7rem ช่องที่สาม auto */}
+            <div className="grid h-full grid-rows-[auto_minmax(7rem,1fr)_auto] gap-2">
+                <h1 className="text-h4 font-medium text-blackk text-center leading-snug">
+                    มาลองแบ่งสัดส่วนเงินในแต่ละเดือนกันเถอะ
+                </h1>
+                {/* กราฟโดนัททึ */}
+                <div className="flex min-h-0 items-center justify-center">
+                    <svg viewBox="44 29 232 232" className="h-full max-h-[220px] w-full max-w-[220px] drop-shadow-xs overflow-visible">
+                        {segments.length === 0 && (
+                            <path d={bgTrack} fill='#E9ECEF'/>
+                        )}
+                        {segments.map((seg) =>
+                            seg.path && (<path key={seg.key} d={seg.path} fill={seg.color} />)
+                        )}
+                        {/* ข้อความรายได้รวมที่อยู่กลางโดนัททึ */}
+                        <g className="pointer-events-none select-none">
+                            <text x={CX} y={CY - 8} textAnchor="middle" className="fill-gray-600 text-[12px] font-medium">รายได้ทั้งหมด</text>
+                            <text x={CX} y={CY + 16} textAnchor="middle" className="fill-gray-600 text-[18px] font-bold">{bath(totalIncome)}</text>
+                        </g>
+                    </svg>
+                </div>
+                {/* ส่วนตรงดาน้ล่างเอาไว้ปรับในส่่วนของเงินออม */}
+                <div className="flex flex-col gap-2 pb-1">
+                    {/* ช่องกรอก + ปรับตัวเลขการออม */}
+                    <div className="flex flex-col items-center gap-2 rounded-2xl bg-[#F5F2FF] px-3 py-2.5">
+                        <span className="text-sm font-semibold text-blackk">อยากเก็บเงินเดือนละ</span>
+                        <div className="flex w-full items-center justify-center gap-2">
+                            {/* ปุ่มลบจนนวนเงิน */}
+                            <button type="button" onClick={() => updateSaving(saving - STEP)} disabled={saving <= 0}
+                                className="w-10 h-10 rounded-full bg-[#E6DFFF] text-[#4C3D8F] flex items-center justify-center shrink-0 transition-opacity active:scale-95 disabled:opacity-40 cursor-pointer"><IconMinus size={20} stroke={2.5} /></button>
+                            {/* ตรงกลางที่แสดงจำนวนเงินแต่ก็สามารถกรอกได้ */}
+                            <div className="flex h-11 min-w-0 max-w-[270px] flex-1 items-center justify-center gap-1 rounded-xl border-[1.5px] border-[#C5BAFF] bg-white px-2">
+                                <input type="text" inputMode="numeric"
+                                    value={saving.toLocaleString("en-US")}
+                                    onChange={handleInputChange}
+                                    disabled={available <= 0}
+                                    className="w-full min-w-0 text-center text-xl font-bold text-[#5A489C] bg-transparent outline-none"/>
+                                <span className="shrink-0 text-xl font-bold text-[#5A489C]">฿</span>
+                            </div>
+                            {/* ปุ่มเพิ่มจำนวนเงิน */}
+                            <button type="button" onClick={() => updateSaving(saving + STEP)} disabled={saving >= available}
+                                className="w-10 h-10 rounded-full bg-[#C5BAFF] text-[#4C3D8F] flex items-center justify-center shrink-0 transition-opacity active:scale-95 disabled:opacity-40 cursor-pointer"><IconPlus size={20} stroke={2.5} /></button>
+                        </div>
+                    </div>
+                    <dl className="grid grid-cols-2 gap-2 text-center text-blackk">
+                        <div className="min-w-0 rounded-2xl bg-[#EFF7FF] px-2 py-2">
+                            <dt className="text-sm font-medium">ใช้จ่ายได้</dt>
+                            <dd className="mt-0.5 text-[clamp(1rem,5vw,1.375rem)] font-bold leading-tight [overflow-wrap:anywhere]">{bath(spend)}</dd>
+                        </div>
+                        <div className="min-w-0 rounded-2xl bg-[#FDF0F4] px-2 py-2">
+                            <dt className="text-sm font-medium">รายจ่ายประจำ</dt>
+                            <dd className="mt-0.5 text-[clamp(1rem,5vw,1.375rem)] font-bold leading-tight [overflow-wrap:anywhere]">{bath(fixCost)}</dd>
+                        </div>
+                    </dl>
         <div className="flex flex-col items-center w-full max-w-md mx-auto max-h-[calc(100dvh-20vh)] overflow-y-auto px-1 pb-24 select-none hide-scrollbar">
             <h1 className="text-h4 font-medium text-blackk text-center leading-snug shrink-0">
                 มาลองแบ่งสัดส่วนเงินในแต่ละเดือนกันเถอะ

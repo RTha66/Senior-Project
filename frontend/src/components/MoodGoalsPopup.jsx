@@ -1,15 +1,16 @@
 import React from "react";
+import ReactDOM from "react-dom";
 import awesomeIcon from '../assets/great_job_animate.svg';
 
 export default function MoodGoalsPopup({ isOpen, onClose }) {
     // ถ้าไม่ได้เปิดเป็น false ไม่ต้องแสดงอะไรเลย แล้วก็จะไม่สร้าง animate
     if (!isOpen) return null;
-    return (
+    return ReactDOM.createPortal (
         <>
             {/* ฉากหลังมืด + เบลอ*/}
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" onClick={onClose}>
+            <div className="fixed inset-0 z-50 touch-none flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 pb-16">
                 {/* กล่องสีขาว */}
-                <div className="animate-card-bounce w-full bg-white rounded-3xl px-7 py-10 shadow-2xl flex flex-col items-center text-center"
+                <div className="animate-card-bounce max-w-sm bg-white rounded-3xl px-7 py-10 shadow-2xl flex flex-col items-center text-center"
                     // ป้องกันไม่ให้กดการ์ดแล้ว popup ปิดลง stopPropagation คือหยุดการส่งต่อสัญญาณคลิก
                     onClick={(e) => e.stopPropagation()}>
                     {/* กล่องวาง Mood + เงา*/}
@@ -31,6 +32,6 @@ export default function MoodGoalsPopup({ isOpen, onClose }) {
                     </button>
                 </div>
             </div>
-        </>
-    )
+        </>, document.body
+    );
 }

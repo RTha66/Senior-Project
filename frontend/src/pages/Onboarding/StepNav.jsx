@@ -6,7 +6,7 @@ function StepNav({ onBack, onNext, disable}) {
     return (
         <div className='flex justify-between items-center w-full gap-2'>
             <button onClick={onBack}
-                className='w-[15vw] h-[15vw] flex items-center justify-center rounded-full bg-babypinkk text-blackk hover:bg-gray-200 transition-color'
+                className='size-[clamp(44px,13vw,52px)] flex items-center justify-center rounded-full bg-babypinkk text-blackk hover:bg-gray-200 transition-color'
                 >
                      <img src={leftArrow} alt="back" className="w-[35%]" />
                 </button>
