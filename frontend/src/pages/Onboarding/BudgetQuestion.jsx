@@ -225,6 +225,58 @@ export default function BudgetQuestion({
                             <dd className="mt-0.5 text-[clamp(1rem,5vw,1.375rem)] font-bold leading-tight [overflow-wrap:anywhere]">{bath(fixCost)}</dd>
                         </div>
                     </dl>
+        <div className="flex flex-col items-center w-full max-w-md mx-auto max-h-[calc(100dvh-20vh)] overflow-y-auto px-1 pb-24 select-none hide-scrollbar">
+            <h1 className="text-h4 font-medium text-blackk text-center leading-snug shrink-0">
+                มาลองแบ่งสัดส่วนเงินในแต่ละเดือนกันเถอะ
+            </h1>
+            {/* กราฟโดนัททึ */}
+            <div className="relative w-full flex justify-center items-center my-[1.4vh] shrink-0">
+                <svg viewBox="44 29 232 232" className="w-[clamp(170px,24dvh,220px)] h-auto drop-shadow-xs overflow-visible">
+                    {segments.length === 0 && (
+                        <path d={bgTrack} fill='#E9ECEF'/>
+                    )}
+                    {segments.map((seg) =>
+                        seg.path && (<path key={seg.key} d={seg.path} fill={seg.color} />)
+                    )}
+                    {/* ข้อความรายได้รวมที่อยู่กลางโดนัททึ */}
+                    <g className="pointer-events-none select-none">
+                        <text x={CX} y={CY - 8} textAnchor="middle" className="fill-gray-600 text-[12px] font-medium">รายได้ทั้งหมด</text>
+                        <text x={CX} y={CY + 16} textAnchor="middle" className="fill-gray-600 text-[18px] font-bold">{bath(totalIncome)}</text>
+                    </g>
+                </svg>
+            </div>
+            {/* ส่วนตรงดาน้ล่างเอาไว้ปรับในส่่วนของเงินออม */}
+            <div className="flex flex-col gap-2 w-full shrink-0">
+                {/* ช่องกรอก + ปรับตัวเลขการออม */}
+                <div className="flex flex-col items-center w-full bg-[#f5F2FF] rounded-2xl px-4 py-3">
+                    <span className="text-[13px] font-medium text-blackk mb-1.5">อยากเก็บเงินเดือนละ</span>
+                    <div className="flex items-center justify-center gap-3 w-full">
+                        {/* ปุ่มลบจนนวนเงิน */}
+                        <button type="button" onClick={() => updateSaving(saving - STEP)} disabled={saving <= 0}
+                            className="w-10 h-10 rounded-full bg-[#E6DFFF] text-[#4C3D8F] flex items-center justify-center shrink-0 transition-opacity active:scale-95 disabled:opacity-40 cursor-pointer"><IconMinus size={20} stroke={2.5} /></button>
+                        {/* ตรงกลางที่แสดงจำนวนเงินแต่ก็สามารถกรอกได้ */}
+                        <div className="flex items-center justify-center gap-1 bg-white border-[1.5px] border-[#C5BAFF] rounded-xl px-3.5 py-1 min-w-[130px] max-w-[175px] flex-1">
+                            <input type="text" inputMode="numeric"
+                                value={saving.toLocaleString("en-US")}
+                                onChange={handleInputChange}
+                                disabled={available <= 0 } 
+                                className="w-full text-center text-xl font-bold text-[#5A489C] bg-transparent outline-none"/>
+                            <span className="text-xl font-bold text-[#5A489C]">฿</span>
+                        </div>
+                        {/* ปุ่มเพิ่มจำนวนเงิน */}
+                        <button type="button" onClick={() => updateSaving(saving + STEP)} disabled={saving >= available}
+                            className="w-10 h-10 rounded-full bg-[#C5BAFF] text-[#4C3D8F] flex items-center justify-center shrink-0 transition-opacity active:scale-95 disabled:opacity-40 cursor-pointer"><IconPlus size={20} stroke={2.5} /></button>
+                    </div>
+                </div>
+                {/* แสดงค่าใช้จ่าย */}
+                <div className="flex items-center justify-between w-full bg-[#EFF7FF] rounded-2xl px-4 py-2.5">
+                    <span className="text-sm font-medium text-blackk">ใช้จ่ายได้</span>
+                    <span className="text-base font-bold text-blackk">{bath(spend)}</span>
+                </div>
+                {/* แสดงรายจ่ายประจำ */}
+                <div className="flex items-center justify-between w-full bg-[#FDF0F4] rounded-2xl px-4 py-2.5">
+                    <span className="text-sm font-medium text-blackk">รายจ่ายประจำ</span>
+                    <span className="text-base font-bold text-blackk">{bath(fixCost)}</span>
                 </div>
             </div>
         </div>

@@ -89,6 +89,7 @@ function OnboardingPage(){
                         onSavingChange={setSavingAmount}
                     />
                 );
+                return <BudgetQuestion incomeItems={incomeItems} expenseItems={expenseItems} spendPct={spendPct} onSpendChange={setSpendPct} savingAmount={savingAmount} onSavingChange={setSavingAmount} />
             default:
                 return null;
         }
@@ -115,7 +116,7 @@ function OnboardingPage(){
     }
 
     if (isChecking) return <PageLoader />;
-
+    
     const isQuestionStep = step > 0;
 
     return (
