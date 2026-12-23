@@ -67,9 +67,9 @@ function OnboardingPage(){
     ])
     
     const getBunnyPosition = () => {
-        if (step === 0) return 'translate-y-[calc(100vh-90vw)]';
-        // if (step === 1) return 'translate-y-[calc(53vh-75vw)]';
-        return 'translate-y-[-10vh]';
+        if (step === 0) return 'top-[calc(100vh-90vw)]';
+        // if (step === 1) return 'top-[calc(53vh-75vw)]';
+        return '-top-[10vh]';
     }
     // ฟังก์ชันช่วยเหลือจะเป็น ขึ้นต้นด้วยตัวเล็ก
     const question = () => {
@@ -79,7 +79,16 @@ function OnboardingPage(){
             case 2:
                 return <ExpenseQuestion items={expenseItems} setItems={setExpenseItems} />
             case 3:
-                return <BudgetQuestion incomeItems={incomeItems} expenseItems={expenseItems} spendPct={spendPct} onSpendChange={setSpendPct} savingAmount={savingAmount} onSavingChange={setSavingAmount} />
+                return (
+                    <BudgetQuestion
+                        incomeItems={incomeItems}
+                        expenseItems={expenseItems}
+                        spendPct={spendPct}
+                        onSpendChange={setSpendPct}
+                        savingAmount={savingAmount}
+                        onSavingChange={setSavingAmount}
+                    />
+                );
             default:
                 return null;
         }
@@ -107,10 +116,15 @@ function OnboardingPage(){
 
     if (isChecking) return <PageLoader />;
 
+    const isQuestionStep = step > 0;
+
     return (
         // ใช้ min-h-[100dvh] เพราะว่ามันจะรวมในส่วนของแถบ URL มาด้วย ถ้าเป็น vh ธรรมดาจะไม่รวมจะทำให้ตอนแสดงมันจะโดนบังได้
         // ใน tailwind เปลี่ยนเป็น -dvh = 100dvh
-        <div className="bg-babyblue w-full min-h-dvh relative overflow-hidden flex flex-col">
+        // ใช้ grid เพราะว่าจะกำหนดพื้นที่ให้เนื้อหา แล้วก็ให้เนื้อหาด้านบน grid-rows-[minmax(0,1fr)_auto] ให้แถวบ นminmax(0,1fr) ใช้พื้นที่ที่เหลือและย่อได้ ส่วนแถวล่างตามขนาดของเนื้อหา
+        <div className={`bg-babyblue w-full relative overflow-hidden ${
+            isQuestionStep ? 'grid h-dvh grid-rows-[minmax(0,1fr)_auto]' : 'flex min-h-dvh flex-col'
+        }`}>
             {step > 0 && (
                 // progressbar
                 // ใช้ left-0 เพราะว่าพอใช้ absolute กับ w-full บราวเซอร์ก็งงว่าความกว้างคือตรงไหนแต่ถ้าเติม left-0 คือชิดซ้ายก็ให้เริ่มที่ขอบจอและค่อยกางความกว้างไป่ี
@@ -136,21 +150,39 @@ function OnboardingPage(){
                     className='bg-white rounded-full w-[75vw] h-[7vh] mt-[2vh] text-center text-gray-800 font-bold text-[clamp(0.8rem,7vw,1.5rem)]'
                     >Start</button>
             </div>
-            <div className={`absolute left-0 w-full h-screen flex flex-col items-center transition-transform duration-700 ease-in-out z-10 ${getBunnyPosition()}`}>
-                {/* กระต่ายน้อยสุดน่ารักมุ๊มิ๊ๆ ปุ๊ปิ๊ๆ อุ๊อิ๊ๆ */}
-                <img src={bunny} alt='bunny' className='w-[110%] block justify-center z-[20]' />
-                {/* ข้อความด้านล่างกระต่าย */}
-                <div className='bg-white w-full h-[150vh] flex flex-1 p-0 -mt-[5vw] text-center relative z-20'>
-                    {step >= 1 && (
-                        <div className='flex flex-col flex-1 items-center w-full px-[6vw] pb-[15vh]'>
-                            {question()}
-                        </div>
-                    )}
+            <div className={isQuestionStep ? 'relative min-h-0' : 'contents'}>
+                {/* */}
+                <div className={`absolute left-0 w-full flex flex-col items-center transition-[top] duration-700 ease-in-out z-10 ${
+                    isQuestionStep ? 'bottom-0' : 'h-screen'
+                } ${getBunnyPosition()}`}>
+                    {/* กระต่ายน้อยสุดน่ารักมุ๊มิ๊ๆ ปุ๊ปิ๊ๆ อุ๊อิ๊ๆ */}
+                    <img
+                        src={bunny}
+                        alt='bunny'
+                        className={`w-[110%] block justify-center z-[20] ${
+                            isQuestionStep ? 'shrink-0 max-h-[calc(100%_-_8rem)] object-contain object-bottom' : ''
+                        }`}
+                    />
+                    {/* ข้อความด้านล่างกระต่าย */}
+                    <div className={`bg-white w-full flex flex-1 p-0 -mt-[5vw] text-center relative z-20 ${
+                        isQuestionStep ? 'min-h-0' : 'h-[150vh]'
+                    }`}>
+                        {isQuestionStep && (
+                            <div className="flex -mt-7 min-h-0 w-full flex-1 flex-col items-center px-[6vw] pb-1">
+                                <div
+                                    key={step}
+                                    className="min-h-0 w-full flex-1 overflow-y-auto overscroll-y-none hide-scrollbar"
+                                >
+                                    {question()}
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
             {/* แถบตรง navbar ด้านล่าง */}
-            {step >= 1 && (
-                <div className='absolute bottom-0 left-0 w-full bg-white z-50 px-[6vw] pt-[2vh] pb-[3vh]'>
+            {isQuestionStep && (
+                <div className="relative w-full bg-white z-50 px-[6vw] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]">
                     <StepNav
                         onBack={() => setStep(step - 1)}
                         onNext={handelNext}

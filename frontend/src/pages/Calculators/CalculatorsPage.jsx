@@ -23,8 +23,7 @@ export default function CalculatorsPage() {
     ];
 
     return (
-        <div className="flex flex-col h-screen h-dvh pb-[82px] overflow-hidden">
-            <Topbar title='คำนวณ' />
+        <div className="flex flex-col h-screen h-dvh pb-[calc(90px+env(safe-area-inset-bottom))] overflow-hidden">
             <main className='flex-1 min-h-0 max-w-md w-full mx-auto px-[5vw] py-[3vh]'>
                 <div className="h-full grid grid-cols-2 grid-rows-3 gap-[2vh]">
                     {menuItems.map((item) => (

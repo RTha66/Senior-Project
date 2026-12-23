@@ -14,12 +14,12 @@ export default function TransactionsPage() {
 
     return (
         <>
-            <Topbar title='รายรับ - รายจ่าย' rightContent={
+            {/* <Topbar title='รายรับ - รายจ่าย' rightContent={
                 <button onClick={() => alert('ไปหน้าสรุปรายการ')}
                     className="bg-hotpink text-white text-sm font-medium px-4 py-1.5 rounded-xl">
                     สรุปรายการ
                 </button>
-            } />
+            } /> */}
             <div>
 
             </div>

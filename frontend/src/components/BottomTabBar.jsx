@@ -1,7 +1,7 @@
-import React, { useMemo, useRef, useState, useLayoutEffect, use } from "react";
+import React, { useMemo, useRef, useState, useLayoutEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
-import { IconHome2, IconListDetails, IconTargetArrow, IconCalculator } from '@tabler/icons-react';
+import { IconHome2, IconListDetails, IconTargetArrow, IconCalculator, IconSettings2 } from '@tabler/icons-react';
 
 // ความกว้างของครึ่งวงกลม
 const TILE_WIDTH = 20;
@@ -79,6 +79,7 @@ const NAV_ITEMS = [
     {id: 'transactions', label: 'รายการ', path: '/transactions', icon: IconListDetails},
     {id: 'goals', label: 'เป้าหมาย', path: '/goals', icon: IconTargetArrow},
     {id: 'calculators', label: 'คำนวณ', path: '/calculators', icon: IconCalculator},
+    {id: 'setting', label: 'ตั้งค่า', path: '/setting', icon: IconSettings2},
 ];
 
 export default function BottomTabBar() {
@@ -93,7 +94,7 @@ export default function BottomTabBar() {
             </div>
 
             {/* ด้านล่าง */}
-            <div className="pointer-events-auto flex items-center justify-around px-3 h-[68px] pb-[env(safe-area-inset-bottom)] w-full relative z-20"
+            <div className="pointer-events-auto flex items-center justify-around px-3 min-h-[90px] pt-1 pb-[env(safe-area-inset-bottom)] w-full relative z-20"
                 style={{backgroundColor: BAR_COLOR}}>
                 {NAV_ITEMS.map((item) => {
                     const isActive = location.pathname === item.path;
@@ -102,11 +103,14 @@ export default function BottomTabBar() {
 
                     return (
                         <button key={item.id} onClick={() => navigate(item.path)}
-                            className={`flex items-center justify-center transition-all duration-300 border-none
-                                ${isActive ? 'flex-row gap-2 bg-white text-active px-2.5 py-3 rounded-full font-semibold shadow-md transition-all duration-300':'flex-col gap-1 text-maiactive bg-transparent py-1 px-3 text-[12px] transition-none'}`}
+                            className={`flex flex-col items-center justify-center gap-0.5 bg-transparent py-1 px-3 border-none text-[12px] transition-all duration-300
+                                ${isActive ? 'text-active' : 'text-maiactive'}`}
                             >
-                            <Icon size={22} stroke={2} className="shrink-0" />
-                            <span className={isActive ? 'text-[12px] font-bold':'text-[12px]'}>
+                            <div className={`flex items-center justify-center w-9 h-9 rounded-full transition-all duration-300
+                                ${isActive ? 'bg-white shadow-md' : 'bg-transparent'}`}>
+                                <Icon size={22} stroke={2} className="shrink-0" />
+                            </div>
+                            <span className={isActive ? 'text-[12px] font-bold' : 'text-[12px]'}>
                                 {item.label}
                             </span>
                         </button>

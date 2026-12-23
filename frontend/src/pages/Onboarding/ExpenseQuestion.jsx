@@ -86,11 +86,11 @@ export default function ExpenseQuestion({ items, setItems }) {
             <h2 className="text-h4 font-medium text-blackk text-center px-[2vw] leading-relaxed">
                 ตอนนี้เธอมีค่าใช้จ่ายที่ต้องจ่ายทุกเดือนไหม
             </h2>
-            <div className="flex flex-col w-full gap-[1.5vh] px-[1vh] pb-[6dvh] mt-[4vh] overflow-y-auto max-h-[calc(100dvh-90vw-11dvh)] hide-scrollbar ">
+            <div className="flex flex-col w-full gap-[1.5vh] px-[1vh] mt-[4vh]">
                 {/* วนไปแต่ละไอเท็ม */}
                 {sortedItems.map((item) => (
                     <div key={item.id}
-                        className={`flex items-center gap-[2vh] w-full p-[2vh] border-[1.5px] rounded-xl transition-all 
+                        className={`flex items-center gap-3 w-full px-3.5 py-2.5 border-[1.5px] rounded-xl transition-all 
                             ${item.checked ? 'border-pinkk bg-pink-50' : 'border-babyblue bg-white'} `}>
                         {/* ตรงสีส้มที่เป็น checkbox */}
                         <div onClick={() => toggleChecked(item.id)}

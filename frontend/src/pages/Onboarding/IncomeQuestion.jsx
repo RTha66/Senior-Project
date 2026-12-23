@@ -74,10 +74,10 @@ export default function IncomeQusetion({ items, setItems}) {
     return (
         <div className="flex flex-col items-center w-full">
             <p className="text-blackk mb-[1vh] leading-relaxed">นี่ๆ ขอถามอะไรหน่อยสิ</p>
-            <h2 className="text-h4 font-medium text-blackk text-center px-[2vw] leading-relaxed">เธอมีรายรับประจำที่ได้รับในแต่ละเดือนอะไรบ้างหรอ</h2>
-            <div className="flex flex-col w-full gap-[1.5vh] px-[1vh] pb-[6dvh] mt-[4vh] overflow-y-auto max-h[cal(100dvh-90vh-11dvh)] hide-scrollbar">
+            <h2 className="text-h4 font-medium text-blackk text-center px-[2vw] leading-relaxed">เธอมีรายรับประจำในแต่ละเดือนอะไรบ้างหรอ</h2>
+            <div className="flex flex-col w-full gap-[1.5vh] px-[1vh] mt-[4vh]">
                 {sortedItems.map((item) => (
-                    <div key={item.id} className={`flex items-center gap-[2vh] w-full p-[2vh] border-[1.5px] rounded-xl transition-all ${item.checked ? 'border-pinkk bg-pink-50' : 'border-babyblue bg-white'}`}>
+                    <div key={item.id} className={`flex items-center gap-3 w-full px-3.5 py-2.5 border-[1.5px] rounded-xl transition-all ${item.checked ? 'border-pinkk bg-pink-50' : 'border-babyblue bg-white'}`}>
                         {/* checkbox */}
                         <div onClick={() => toggleChecked(item.id)} className={`flex items-center justify-center w-[clamp(1.5rem,5vw,2.5rem)] h-[clamp(1.5rem,5vw,2.5rem)] rounded-lg transition-colors flex-shrink-0 ${item.checked ? 'bg-hotpink' : 'bg-gray-100'}`}>
                             {item.checked && <img src={checkIcon} className="w-[80%] h-[80%]" />}

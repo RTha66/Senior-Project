@@ -15,12 +15,12 @@ export default function GoalCard({ goal }) {
     const mood = getGoalMood(goal.currentAmount, goal.targetAmount);
 
     return (
-        <div className='bg-white flex items-center justify-between gap-4 p-5 rounded-3xl border-gray-100 shadow-sm'>
+        <div className='bg-white flex items-center justify-between gap-3 px-5 py-3 rounded-3xl border-gray-100 shadow-sm'>
             {/* ซ้าย ข้อมูล แบ่งเป็น 4 แถว*/}
             <div className='flex-1 flex flex-col justify-center'>
                 {/* แถว 1 */}
                 <div className='flex justify-between items-baseline mb-1'>
-                    <p className='font-semibold text-blackk text-h4 leading-tight truncate pr-2'>
+                    <p className='font-semibold text-blackk text-base leading-tight truncate pr-2'>
                         {goal.name}
                     </p>
                     <span className={`font-semibold text-h4 ${mood.textColor}`}>
@@ -28,7 +28,7 @@ export default function GoalCard({ goal }) {
                     </span>
                 </div>
                 {/* แถว 2 */}
-                <div className='flex justify-between items-center text-sm text-gray-500 mb-2.5'>
+                <div className='flex justify-between items-center text-sm text-gray-500 mb-1.5'>
                     <div className='flex items-center gap-1'>
                         {goal.type === 'plan' ? 
                             (
@@ -60,18 +60,18 @@ export default function GoalCard({ goal }) {
                     </div>
                 </div>
                 {/* แถว 3 */}
-                <div className='w-full bg-gray-100 h-3 rounded-full overflow-hidden mb-2'>
+                <div className='w-full bg-gray-100 h-2 rounded-full overflow-hidden mb-1.5'>
                         <div className={`h-full rounded-full transition-all duration-500 ${mood.barColor}`} style={{width:`${mood.percentage}%`}} />
                 </div>
                 {/* แถว 4 */}
-                <div className='flex justify-between items-center text-sm text-gray-700 font-medium'>
+                <div className='flex justify-between items-center text-sx text-gray-700 font-medium'>
                         <span>฿ {goal.currentAmount.toLocaleString('th-TH')}</span>
                         <span>฿ {goal.targetAmount.toLocaleString('th-TH')}</span>
                 </div>
             </div>
             {/* ขวา Mood jaaa */}
             <div className='shrink-0 flex items-center justify-center pl-1'>
-                <MoodIcon icon={mood.icon} />
+                <MoodIcon icon={mood.icon} className='w-18 h-18' />
             </div>
         </div>
     )
